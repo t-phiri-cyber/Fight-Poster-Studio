@@ -1,7 +1,14 @@
 # Fight Poster Studio — Boxing Promotional Poster Generator
 
 A browser-based boxing poster design tool for creating promotional fight-night graphics with fighter details, image cut-outs, custom layouts and high-resolution PNG export.
+## 🥊 Poster Showcase
 
+<p align="center">
+  <img src="IMG_6451.jpeg" alt="High Speed Chess poster" width="48%">
+  <img src="IMG_6448.jpeg" alt="Final Showdown poster" width="48%">
+</p>
+
+*Sample promotional designs created using Fight Poster Studio.*
 ## Live application
 
 https://silver-rugelach-5194e4.netlify.app
