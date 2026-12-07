@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0d">
+<title>Fight Poster Studio</title>
+<style>
+:root{--bg:#090a0d;--panel:#111318;--panel2:#171a21;--line:#292d37;--muted:#9299a8;--text:#f4f5f7;--gold:#d6ad62;--accent:#d6ad62}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;background:#0d0f13;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.12em;font-size:14px}.brand-mark{width:34px;height:34px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:19px;transform:rotate(45deg)}.brand-mark span{transform:rotate(-45deg)}
+.header-right{display:flex;align-items:center;gap:12px}.status{font-size:11px;color:#aeb5c1;letter-spacing:.12em;text-transform:uppercase}.status:before{content:"";display:inline-block;width:7px;height:7px;background:#6bc68a;border-radius:50%;margin-right:8px}
+button,.button{border:0;border-radius:7px;padding:11px 15px;font-weight:750;cursor:pointer;font-size:12px;letter-spacing:.04em;transition:.18s}.primary{background:var(--gold);color:#15110a}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}.secondary{background:#222630;color:#e8eaf0;border:1px solid #343946}.secondary:hover{background:#2b303c}.danger{background:#342126;color:#ffb7b7;border:1px solid #58323a}
+main{max-width:1500px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(300px,390px) minmax(420px,1fr);gap:24px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h2{font-size:13px;margin:0;letter-spacing:.12em;text-transform:uppercase}.panel-head small{color:var(--muted);font-size:11px}.controls{padding:18px;display:grid;gap:17px}.section-title{font-size:10px;color:var(--gold);font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:11px;color:#b9bfca;font-weight:650}input,select,textarea{width:100%;background:#0b0d11;border:1px solid #303541;border-radius:6px;padding:10px;color:#f4f5f7;font:inherit;font-size:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}input[type=color]{height:39px;padding:4px}input[type=file]{font-size:11px;padding:8px}.hint{font-size:10px;color:#7e8695;line-height:1.5}.divider{height:1px;background:var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:110px}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #4b505b;cursor:pointer;padding:0}.swatch.active{outline:2px solid #fff;outline-offset:2px}
+.workspace{display:grid;gap:16px}.preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.preview-top h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0}.preview-top p{margin:5px 0 0;color:var(--muted);font-size:11px}.preview-wrap{background:radial-gradient(ellipse at center,#242833 0%,#11141b 52%,#0a0c10 100%);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;justify-content:center;align-items:flex-start;min-height:650px}
+canvas{width:min(100%,520px);height:auto;box-shadow:0 22px 65px #000b;border:1px solid #ffffff18;background:#111}
+.preview-actions{display:flex;gap:8px;flex-wrap:wrap}.preview-actions button{flex:1}
+.footer-note{color:#707887;font-size:10px;text-align:center;line-height:1.6;padding:0 12px 18px}
+@media(max-width:950px){main{grid-template-columns:1fr;padding:14px}.workspace{order:1}.panel{order:2}.preview-wrap{min-height:0;padding:12px}.preview-top{align-items:flex-start;flex-direction:column}header{padding:0 14px}.status{display:none}}
+@media(max-width:520px){.field-grid{grid-template-columns:1fr 1fr}.controls{padding:14px}.preview-wrap{padding:8px}.brand{font-size:11px;letter-spacing:.08em}.header-right button{padding:9px 10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brand-mark"><span>✦</span></div> FIGHT POSTER STUDIO</div>
+  <div class="header-right"><span class="status">Studio ready</span><button class="primary" id="headerDownload">DOWNLOAD POSTER ↓</button></div>
+</header>
+<main>
+  <section class="panel">
+    <div class="panel-head"><h2>Poster details</h2><small>Live editor · V6</small></div>
+    <div class="controls">
+      <div>
+        <p class="section-title">Event information</p>
+        <div class="field-grid">
+          <div class="field full"><label for="event">Event / promotion name</label><input id="event" value="FIGHT NIGHT" maxlength="34"></div>
+          <div class="field"><label for="date">Fight date</label><input id="date" value="SATURDAY 20 JUNE 2027"></div>
+          <div class="field"><label for="venue">Venue / location</label><input id="venue" value="MANCHESTER, UK"></div>
+          <div class="field"><label for="weight">Weight class</label><input id="weight" value="SUPER WELTERWEIGHT"></div>
+          <div class="field"><label for="rounds">Rounds</label><select id="rounds"><option>4 ROUNDS</option><option>6 ROUNDS</option><option selected>10 ROUNDS</option><option>12 ROUNDS</option></select></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <p class="section-title">Fighter one</p>
+        <div class="field-grid">
+          <div class="field full"><label for="fighter1">Fighter name</label><input id="fighter1" value="THE CHAMPION"></div>
+          <div class="field"><label for="record1">Record</label><input id="record1" value="24-0-0"></div>
+          <div class="field"><label for="nickname1">Nickname (optional)</label><input id="nickname1" value="THE KING"></div>
+          <div class="field full"><label for="photo1">Fighter photo</label><input id="photo1" type="file" accept="image/*"><span class="hint">Upload an ordinary photo. V2 can attempt to remove its background.</span><div class="actions"><button class="secondary" id="cutout1" type="button">REMOVE BACKGROUND</button><button class="secondary" id="clear1" type="button">CLEAR PHOTO</button></div></div>
+          <div class="field"><label for="zoom1">Photo zoom</label><input id="zoom1" type="range" min="80" max="180" value="100"></div>
+          <div class="field"><label for="x1">Horizontal position</label><input id="x1" type="range" min="-100" max="100" value="0"></div>
+          <div class="field"><label for="y1">Vertical position</label><input id="y1" type="range" min="-100" max="100" value="0"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <p class="section-title">Fighter two</p>
+        <div class="field-grid">
+          <div class="field full"><label for="fighter2">Fighter name</label><input id="fighter2" value="THE CHALLENGER"></div>
+          <div class="field"><label for="record2">Record</label><input id="record2" value="21-1-0"></div>
+          <div class="field"><label for="nickname2">Nickname (optional)</label><input id="nickname2" value="THE DESTROYER"></div>
+          <div class="field full"><label for="photo2">Fighter photo</label><input id="photo2" type="file" accept="image/*"><span class="hint">Photos stay in your browser; background removal runs in your browser.</span><div class="actions"><button class="secondary" id="cutout2" type="button">REMOVE BACKGROUND</button><button class="secondary" id="clear2" type="button">CLEAR PHOTO</button></div></div>
+          <div class="field"><label for="zoom2">Photo zoom</label><input id="zoom2" type="range" min="80" max="180" value="100"></div>
+          <div class="field"><label for="x2">Horizontal position</label><input id="x2" type="range" min="-100" max="100" value="0"></div>
+          <div class="field"><label for="y2">Vertical position</label><input id="y2" type="range" min="-100" max="100" value="0"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <p class="section-title">Design direction</p>
+        <div class="field-grid">
+          <div class="field"><label for="layout">Layout</label><select id="layout"><option value="faceoff">Face-off</option><option value="split">Split screen</option><option value="champion">Champion feature</option><option value="diagonal">Diagonal clash</option><option value="stacked">Stacked showdown</option></select></div>
+          <div class="field"><label for="theme">Colour theme</label><select id="theme"><option value="gold">Black & Gold</option><option value="red">Blood Red</option><option value="blue">Ice Blue</option><option value="mono">Monochrome</option><option value="purple">Royal Purple</option></select></div>
+          <div class="field"><label for="accent">Custom accent</label><input type="color" id="accent" value="#d6ad62"></div>
+          <div class="field"><label for="background">Background effect</label><select id="background"><option value="arena">Arena lights</option><option value="smoke">Smoke & grain</option><option value="clean">Clean dark</option><option value="sparks">Sparks & embers</option><option value="spotlight">Dramatic spotlight</option></select></div>
+          <div class="field"><label for="typeface">Typography</label><select id="typeface"><option value="impact">Fight poster bold</option><option value="condensed">Condensed athletic</option><option value="classic">Classic serif</option><option value="modern">Modern sans</option></select></div>
+          <div class="field"><label for="headlineScale">Headline size</label><input id="headlineScale" type="range" min="70" max="120" value="100"></div>
+        </div>
+      </div>
+      <div class="actions"><button class="secondary" id="reset">RESET DETAILS</button><button class="primary" id="randomise">SURPRISE ME ✦</button></div>
+      <p class="hint">V6 adds vertical photo positioning, expanded poster styles, typography choices and 2× PNG export. Background removal is retained.</p>
+    </div>
+  </section>
+  <section class="workspace">
+    <div class="preview-top"><div><h2>Live poster preview</h2><p>Changes appear automatically as you edit.</p></div><div class="preview-actions"><button class="secondary" id="newPoster">NEW POSTER</button><button class="primary" id="download">DOWNLOAD PNG ↓</button></div></div>
+    <div class="preview-wrap"><canvas id="poster" width="1200" height="1500" aria-label="Live boxing poster preview"></canvas></div>
+    <div class="footer-note">FIGHT POSTER STUDIO · V6 · Your photos are processed in your browser. No account or database required. Export is 2× PNG.</div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('poster'),ctx=canvas.getContext('2d');
+const state={photo1:null,photo2:null};
+const palettes={gold:'#d6ad62',red:'#e34242',blue:'#78c8ef',mono:'#e8e8e8',purple:'#b99aff'};
+function value(id){return $(id).value.trim()}
+function fitText(text,x,y,max,font,color,align='center',weight=800,spacing=0){
+ ctx.save();ctx.fillStyle=color;
+ const face=value('typeface')||'impact';
+ const family=face==='classic'?'Georgia, serif':face==='modern'?'Arial, sans-serif':face==='condensed'?'"Arial Narrow", Impact, sans-serif':'Impact, "Arial Narrow", Arial, sans-serif';
+ ctx.font=`${weight} ${font}px ${family}`;ctx.textAlign=align;ctx.textBaseline='middle';
+ if(ctx.measureText(text).width>max){let s=max/ctx.measureText(text).width;ctx.translate(x,y);ctx.scale(s,1);ctx.fillText(text,0,0)}else ctx.fillText(text,x,y);ctx.restore()
+}
+function imageCover(img,x,y,w,h,alpha=1,side=1){
+ if(!img)return;
+ const n=side===1?1:2,zoom=Number($('zoom'+n)?.value||100)/100,shift=Number($('x'+n)?.value||0)/100,vshift=Number($('y'+n)?.value||0)/100;
+ let scale=Math.max(w/img.width,h/img.height)*zoom,iw=img.width*scale,ih=img.height*scale;
+ let dx=x+(w-iw)/2+shift*w,dy=y+(h-ih)/2+vshift*h;
+ ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(img,dx,dy,iw,ih);ctx.restore()
+}
+function draw(){
+ const W=1200,H=1500,accent=value('accent')||palettes[value('theme')],theme=value('theme'),bg=value('background'),layout=value('layout');
+ ctx.clearRect(0,0,W,H);
+ let grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#171a22');grad.addColorStop(.52,'#08090d');grad.addColorStop(1,'#171a22');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ if(bg==='arena'){
+   const glow=ctx.createRadialGradient(600,430,20,600,430,650);glow.addColorStop(0,accent+'55');glow.addColorStop(1,'#00000000');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+   for(let i=0;i<22;i++){let x=45+i*53;let g=ctx.createRadialGradient(x,0,0,x,0,95);g.addColorStop(0,'#ffffff20');g.addColorStop(1,'#ffffff00');ctx.fillStyle=g;ctx.fillRect(x-95,0,190,480)}
+ }else if(bg==='smoke'){
+   for(let i=0;i<55;i++){let x=(i*197)%W,y=(i*311)%H,r=35+(i%7)*22;let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#9aa0ad12');g.addColorStop(1,'#9aa0ad00');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+ }else if(bg==='sparks'){
+   for(let i=0;i<180;i++){let x=(i*83)%W,y=(i*137)%H;let r=1+(i%4);ctx.fillStyle=i%3===0?accent+'aa':'#ff7a3dcc';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+   const glow=ctx.createRadialGradient(600,900,20,600,900,680);glow.addColorStop(0,accent+'20');glow.addColorStop(1,'#00000000');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ }else if(bg==='spotlight'){
+   for(const x of [260,940]){ctx.save();ctx.translate(x,0);ctx.rotate(x<600?-.22:.22);const beam=ctx.createLinearGradient(0,0,0,1100);beam.addColorStop(0,'#ffffff35');beam.addColorStop(1,'#ffffff00');ctx.fillStyle=beam;ctx.fillRect(-95,0,190,1100);ctx.restore()}
+ }
+ // grain and framing
+ ctx.save();ctx.strokeStyle=accent+'88';ctx.lineWidth=3;ctx.strokeRect(34,34,W-68,H-68);ctx.strokeStyle=accent+'35';ctx.lineWidth=1;ctx.strokeRect(48,48,W-96,H-96);ctx.restore();
+ // top identity
+ fitText('THE ART OF FIGHT',600,91,850,27,'#d8dbe2','center',700);
+ ctx.fillStyle=accent;ctx.fillRect(480,126,240,4);
+ fitText(value('event').toUpperCase()||'FIGHT NIGHT',600,205,1030,94*Number(value('headlineScale')||100)/100,'#ffffff','center',900);
+ fitText(`${value('weight').toUpperCase()}  •  ${value('rounds')}`,600,277,980,27,accent,'center',700);
+ // portraits
+ if(layout==='split'){
+   imageCover(state.photo1,65,330,535,700,.95,1);imageCover(state.photo2,600,330,535,700,.95,2);
+   const shade=ctx.createLinearGradient(0,800,0,1050);shade.addColorStop(0,'#08090d00');shade.addColorStop(1,'#08090d');ctx.fillStyle=shade;ctx.fillRect(65,650,1070,400);
+ }else if(layout==='champion'){
+   imageCover(state.photo1,280,315,640,740,.94,1);imageCover(state.photo2,70,570,350,430,.75,2);
+   ctx.fillStyle='#08090d77';ctx.fillRect(70,570,350,430);
+ }else if(layout==='diagonal'){
+   ctx.save();ctx.beginPath();ctx.moveTo(55,320);ctx.lineTo(690,320);ctx.lineTo(520,1050);ctx.lineTo(55,1050);ctx.closePath();ctx.clip();imageCover(state.photo1,55,320,650,730,.94,1);ctx.restore();
+   ctx.save();ctx.beginPath();ctx.moveTo(690,320);ctx.lineTo(1145,320);ctx.lineTo(1145,1050);ctx.lineTo(520,1050);ctx.closePath();ctx.clip();imageCover(state.photo2,495,320,650,730,.94,2);ctx.restore();
+ }else if(layout==='stacked'){
+   imageCover(state.photo1,120,315,960,370,.92,1);imageCover(state.photo2,120,690,960,370,.92,2);
+ }else{
+   imageCover(state.photo1,75,330,520,710,.9,1);imageCover(state.photo2,605,330,520,710,.9,2);
+   // central dark seam and VS
+   const seam=ctx.createLinearGradient(555,0,645,0);seam.addColorStop(0,'#08090d00');seam.addColorStop(.5,'#08090dcc');seam.addColorStop(1,'#08090d00');ctx.fillStyle=seam;ctx.fillRect(540,320,120,740);
+ }
+ // subtle diagonal fight-night graphic accents
+ if(layout==='diagonal'||bg==='sparks'){
+   ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=accent;ctx.beginPath();ctx.moveTo(0,360);ctx.lineTo(22,330);ctx.lineTo(410,1050);ctx.lineTo(380,1050);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(1200,360);ctx.lineTo(1178,330);ctx.lineTo(790,1050);ctx.lineTo(820,1050);ctx.closePath();ctx.fill();ctx.restore();
+ }
+ // bottom portrait fade
+ const fade=ctx.createLinearGradient(0,780,0,1080);fade.addColorStop(0,'#08090d00');fade.addColorStop(.65,'#08090dcb');fade.addColorStop(1,'#08090d');ctx.fillStyle=fade;ctx.fillRect(55,760,1090,330);
+ // fallback fighter silhouettes / visual blocks
+ if(!state.photo1){ctx.fillStyle='#ffffff08';ctx.beginPath();ctx.arc(335,520,145,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(335,850,210,290,0,Math.PI,Math.PI*2);ctx.fill();fitText('ADD PHOTO',335,650,300,25,'#ffffff66')}
+ if(!state.photo2){ctx.fillStyle='#ffffff08';ctx.beginPath();ctx.arc(865,520,145,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(865,850,210,290,0,Math.PI,Math.PI*2);ctx.fill();fitText('ADD PHOTO',865,650,300,25,'#ffffff66')}
+ // names and VS
+ const nameY=layout==='champion'?1000:1000;
+ fitText(value('fighter1').toUpperCase()||'FIGHTER ONE',300,nameY,490,65,'#fff','center',900);
+ fitText(value('fighter2').toUpperCase()||'FIGHTER TWO',900,nameY,490,65,'#fff','center',900);
+ fitText(value('nickname1').toUpperCase(),300,1048,440,22,accent,'center',700);
+ fitText(value('nickname2').toUpperCase(),900,1048,440,22,accent,'center',700);
+ fitText(value('record1').toUpperCase(),300,1090,350,34,'#d9dce3','center',750);
+ fitText(value('record2').toUpperCase(),900,1090,350,34,'#d9dce3','center',750);
+ ctx.save();ctx.fillStyle=accent;ctx.beginPath();ctx.arc(600,1035,48,0,Math.PI*2);ctx.fill();fitText('VS',600,1037,78,42,'#111','center',900);ctx.restore();
+ // event info footer
+ ctx.fillStyle=accent;ctx.fillRect(130,1160,940,3);
+ fitText(value('date').toUpperCase(),600,1220,950,43,'#fff','center',800);
+ fitText(value('venue').toUpperCase(),600,1270,950,31,accent,'center',800);
+ fitText('LIVE  •  ONE NIGHT  •  ONE WINNER',600,1360,900,25,'#aeb3bd','center',700);
+ fitText('OFFICIAL FIGHT POSTER',600,1415,800,18,'#747b88','center',600);
+}
+function setImageFromBlob(blob,key){const url=URL.createObjectURL(blob);const img=new Image();img.onload=()=>{state[key]=img;draw();URL.revokeObjectURL(url)};img.src=url}
+function loadPhoto(input,key){const file=input.files&&input.files[0];if(!file)return;if(!file.type.startsWith('image/'))return;const side=key==='photo1'?1:2;$('cutout'+side).textContent='REMOVE BACKGROUND';setImageFromBlob(file,key)}
+$('photo1').addEventListener('change',e=>loadPhoto(e.target,'photo1'));$('photo2').addEventListener('change',e=>loadPhoto(e.target,'photo2'));
+document.querySelectorAll('input:not([type=file]),select').forEach(el=>el.addEventListener('input',draw));
+async function removeBackground(side){
+ const key='photo'+side,input=$(key),file=input.files&&input.files[0];
+ if(!state[key]&&!file){alert('Upload a fighter photo first.');return}
+ const btn=$('cutout'+side),old=btn.textContent;btn.disabled=true;btn.textContent='PROCESSING…';
+ try{
+   const source=file||await (await fetch(state[key].src)).blob();
+   btn.textContent='LOADING AI MODEL…';
+   const module=await import('https://esm.sh/@imgly/background-removal@1.5.7?bundle');
+   const removeBackground=module.default || module.removeBackground;
+   if(typeof removeBackground!=='function') throw new Error('Background-removal function was not exported by the library.');
+   btn.textContent='REMOVING BACKGROUND…';
+   const result=await removeBackground(source,{
+     model:'medium',
+     debug:true,
+     device:'cpu',
+     output:{format:'image/png',quality:0.9},
+     progress:(key,current,total)=>{btn.textContent=`DOWNLOADING ${key.toUpperCase()} ${Math.round(current/total*100)}%…`}
+   });
+   setImageFromBlob(result,key);
+   btn.textContent='BACKGROUND REMOVED ✓';
+ }catch(err){
+   console.error(err);
+   const detail=(err && (err.message || String(err))) || 'Unknown processing error';
+   alert('Background removal failed: '+detail+'\\n\\nCheck your internet connection. If this continues, send this exact error message.');
+   btn.textContent=old;
+ }finally{btn.disabled=false;if(btn.textContent.startsWith('DOWNLOADING')||btn.textContent==='PROCESSING…'||btn.textContent==='LOADING AI MODEL…'||btn.textContent==='REMOVING BACKGROUND…')btn.textContent=old;}
+}
+$('cutout1').addEventListener('click',()=>removeBackground(1));$('cutout2').addEventListener('click',()=>removeBackground(2));
+$('clear1').addEventListener('click',()=>{state.photo1=null;$('photo1').value='';$('cutout1').textContent='REMOVE BACKGROUND';draw()});
+$('clear2').addEventListener('click',()=>{state.photo2=null;$('photo2').value='';$('cutout2').textContent='REMOVE BACKGROUND';draw()});
+
+$('theme').addEventListener('change',()=>{$('accent').value=palettes[value('theme')];draw()});
+function download(){
+ draw();
+ const exportCanvas=document.createElement('canvas');exportCanvas.width=2400;exportCanvas.height=3000;
+ const exportCtx=exportCanvas.getContext('2d');exportCtx.imageSmoothingEnabled=true;exportCtx.imageSmoothingQuality='high';
+ exportCtx.drawImage(canvas,0,0,2400,3000);
+ const a=document.createElement('a');const name=(value('fighter1')||'fighter-one').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ a.download=`fight-poster-${name}-2x.png`;a.href=exportCanvas.toDataURL('image/png');a.click()
+}
+$('download').addEventListener('click',download);$('headerDownload').addEventListener('click',download);
+$('newPoster').addEventListener('click',()=>{if(confirm('Start a fresh poster? Your current design will be cleared.'))reset()});
+$('reset').addEventListener('click',reset);
+function reset(){
+ const defaults={event:'FIGHT NIGHT',date:'SATURDAY 20 JUNE 2027',venue:'MANCHESTER, UK',weight:'SUPER WELTERWEIGHT',rounds:'10 ROUNDS',fighter1:'THE CHAMPION',record1:'24-0-0',nickname1:'THE KING',fighter2:'THE CHALLENGER',record2:'21-1-0',nickname2:'THE DESTROYER',layout:'faceoff',theme:'gold',accent:'#d6ad62',background:'arena',typeface:'impact',headlineScale:'100'};
+ Object.entries(defaults).forEach(([k,v])=>$(k).value=v);$('photo1').value='';$('photo2').value='';state.photo1=null;state.photo2=null;$('zoom1').value='100';$('zoom2').value='100';$('x1').value='0';$('x2').value='0';$('y1').value='0';$('y2').value='0';$('cutout1').textContent='REMOVE BACKGROUND';$('cutout2').textContent='REMOVE BACKGROUND';draw()
+}
+$('randomise').addEventListener('click',()=>{const layouts=['faceoff','split','champion','diagonal','stacked'],themes=Object.keys(palettes),bgs=['arena','smoke','clean','sparks','spotlight'];$('layout').value=layouts[Math.floor(Math.random()*layouts.length)];$('theme').value=themes[Math.floor(Math.random()*themes.length)];$('accent').value=palettes[value('theme')];$('background').value=bgs[Math.floor(Math.random()*bgs.length)];draw()});
+draw();
+</script>
+</body>
+</html>
